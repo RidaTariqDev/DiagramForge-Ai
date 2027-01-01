@@ -6,7 +6,7 @@ VALID_TYPES = {"flowchart", "class", "sequence", "er", "architecture", "usecase"
 
 def make_title(prompt: str) -> str:
     clean = re.sub(r"\\s+", " ", prompt).strip()
-    return (clean[:48] + "…") if len(clean) > 48 else clean.title()
+    return (clean[:48].rstrip() + "...") if len(clean) > 48 else clean.title()
 
 def _system_instruction(kind: str) -> str:
     instructions = {
